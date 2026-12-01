@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Radix dark scales apply under `.dark`; follow the system appearance before first paint. -->
+    <script is:inline>
+      const scheme = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => document.documentElement.classList.toggle("dark", scheme.matches);
+      apply();
+      scheme.addEventListener("change", apply);
+    </script>
+  </head>
+  <body class="bg-gray-1 font-sans text-gray-12 antialiased">
+    <slot />
+  </body>
+</html>

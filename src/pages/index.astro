@@ -1,0 +1,11 @@
+---
+import { SignatureImporter } from "../components/signature-importer";
+import Base from "../layouts/base.astro";
+---
+
+<Base
+  title="Image to Preview signature"
+  description="Turn a photo, scan or SVG of your signature into a signature in Preview on your Mac. Copy one command into Terminal; everything runs in your browser and nothing is uploaded."
+>
+  <SignatureImporter client:load />
+</Base>

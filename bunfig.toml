@@ -1,0 +1,3 @@
+[install]
+# Seconds.
+minimumReleaseAge = 86400
