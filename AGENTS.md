@@ -32,6 +32,10 @@ Web tool that turns an SVG/PNG/JPG signature into one Terminal command that impo
 - `src/lib/preview-signature.ts` — segments → NSBezierPath `NSSegments` → keyed archives → SHA-256 + AES-128-CBC → legacy plist → install command. All plists are binary (`bplist00`, written by `src/lib/bplist.ts`), so the command carries one base64 layer.
 - Check generated stores against AnnotationKit itself: `cli/tools/verify <plist> <keyHex> [out.png]`.
 
+## Deployment
+
+Cloudflare Workers static assets: `wrangler.jsonc` serves `dist/` with no adapter (the site has no server code). Build with `bun run build`, deploy with `npx wrangler deploy`.
+
 ## Styling
 
 - Tailwind CSS v4 through `@tailwindcss/vite`, configured in `src/styles/global.css`.

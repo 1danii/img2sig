@@ -1,0 +1,10 @@
+// Static site: no Astro adapter or Worker code, Cloudflare just serves the build output.
+// Having this file also stops `wrangler deploy` from trying to `astro add cloudflare` on its own.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "img2sig",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+  },
+}
